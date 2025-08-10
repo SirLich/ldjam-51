@@ -62,4 +62,3 @@ func _on_timer_timeout():
 		var children = bar.get_children()
 		children.reverse()
 		children[0].queue_free()
-

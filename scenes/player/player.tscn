@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b6lv1dsik8g1w"]
 
-[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_8g30f"]
+[ext_resource type="Script" uid="uid://cqqankxqfs2do" path="res://scenes/player/player.gd" id="1_8g30f"]
 [ext_resource type="PackedScene" uid="uid://cac8qttppow2y" path="res://scenes/gun/pistol.tscn" id="2_rwuel"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r1erj"]

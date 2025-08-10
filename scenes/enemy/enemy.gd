@@ -7,11 +7,11 @@ extends CharacterBody3D
 @export var health = 100
 
 func update_target_location(location : Vector3):
-	nav_agent.set_target_location(location)
+	nav_agent.set_target_position(location)
 
 func _physics_process(delta):
 	var current_location = global_transform.origin
-	var next_location = nav_agent.get_next_location()
+	var next_location = nav_agent.get_next_path_position()
 	var new_velocity = (next_location - current_location).normalized() * speed * GameState.get_game_speed()
 	
 	velocity = velocity.move_toward(new_velocity, 0.25)

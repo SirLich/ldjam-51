@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dwbovea548ki1"]
 
-[ext_resource type="Script" path="res://scenes/gun/gun_base.gd" id="1_ilf0k"]
+[ext_resource type="Script" uid="uid://kg37g8agv8y4" path="res://scenes/gun/gun_base.gd" id="1_ilf0k"]
 [ext_resource type="AudioStream" uid="uid://c86so42ae0rl2" path="res://assets/sfx/gun_1.wav" id="2_oom41"]
 
 [node name="GunBase" type="Node3D"]

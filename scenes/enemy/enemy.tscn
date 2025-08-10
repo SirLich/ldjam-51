@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://w0urtdosje6j"]
 
-[ext_resource type="Script" path="res://scenes/enemy/enemy.gd" id="1_47hj8"]
+[ext_resource type="Script" uid="uid://cy33ttknepp1i" path="res://scenes/enemy/enemy.gd" id="1_47hj8"]
 [ext_resource type="PackedScene" uid="uid://bvw7l4i3rye0" path="res://assets/bomb.glb" id="2_jpheg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s6jy7"]
