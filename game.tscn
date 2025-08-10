@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://cq5qoyssw2m81"]
+
+[ext_resource type="PackedScene" uid="uid://br2qvi4fufsda" path="res://scenes/main_level/main_level.tscn" id="1_2px4a"]
+[ext_resource type="PackedScene" uid="uid://b6lv1dsik8g1w" path="res://scenes/player/player.tscn" id="2_8t667"]
+[ext_resource type="Environment" uid="uid://ba74i4c0ushsm" path="res://env.tres" id="3_h00rl"]
+[ext_resource type="PackedScene" uid="uid://w0urtdosje6j" path="res://scenes/enemy/enemy.tscn" id="4_13phn"]
+[ext_resource type="PackedScene" uid="uid://d0tdoopx0wvt7" path="res://scenes/hud/hud.tscn" id="9_ou7gt"]
+
+[node name="Game" type="Node3D"]
+
+[node name="DirectionalLight3d" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("3_h00rl")
+
+[node name="Level" parent="." instance=ExtResource("1_2px4a")]
+
+[node name="Player" parent="." instance=ExtResource("2_8t667")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.14381, 0)
+SPEED = 10.0
+JUMP_VELOCITY = 20.0
+
+[node name="Hud" parent="." instance=ExtResource("9_ou7gt")]
+
+[node name="Enemy" parent="." instance=ExtResource("4_13phn")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -6.73179, 0.500006, -11.8832)

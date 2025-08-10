@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bslhsl0ob4dbr"]
+
+[ext_resource type="PackedScene" uid="uid://dwbovea548ki1" path="res://scenes/gun/gun_base.tscn" id="1_fegwp"]
+
+[node name="GunBase" instance=ExtResource("1_fegwp")]
+
+[node name="TextureRect" type="TextureRect" parent="Control" index="0"]
+offset_right = 40.0
+offset_bottom = 40.0

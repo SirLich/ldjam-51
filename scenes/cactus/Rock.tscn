@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckv1ct6afwx83"]
+
+[ext_resource type="PackedScene" uid="uid://cobd2l5n2xci0" path="res://assets/rock1.glb" id="1_sux0x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cnidg"]
+radius = 0.953911
+height = 2.58021
+
+[node name="Cactus" type="RigidBody3D"]
+
+[node name="rock1" parent="." instance=ExtResource("1_sux0x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.527932, 0)
+
+[node name="CollisionShape3d" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04853, 0)
+shape = SubResource("CapsuleShape3D_cnidg")
+
+[node name="NavigationObstacle3d" type="NavigationObstacle3D" parent="CollisionShape3d"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://w0urtdosje6j"]
+
+[ext_resource type="Script" path="res://scenes/enemy/enemy.gd" id="1_47hj8"]
+[ext_resource type="PackedScene" uid="uid://bvw7l4i3rye0" path="res://assets/bomb.glb" id="2_jpheg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s6jy7"]
+radius = 1.03751
+height = 2.67877
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dutei"]
+radius = 3.17009
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemies"]]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+script = ExtResource("1_47hj8")
+
+[node name="CollisionShape3d" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 0, 1.38792, 0)
+shape = SubResource("CapsuleShape3D_s6jy7")
+
+[node name="NavigationAgent3d" type="NavigationAgent3D" parent="."]
+
+[node name="bomb" parent="." instance=ExtResource("2_jpheg")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.589518, 0)
+
+[node name="ExplodeArea" type="Area3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.589518, 0)
+
+[node name="CollisionShape3d" type="CollisionShape3D" parent="ExplodeArea"]
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 2.84217e-14, 0, 1, 0, 0.138253, 0)
+shape = SubResource("SphereShape3D_dutei")
+
+[node name="ExplodeTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="body_entered" from="ExplodeArea" to="." method="_on_explode_area_body_entered"]
+[connection signal="body_exited" from="ExplodeArea" to="." method="_on_explode_area_body_exited"]
+[connection signal="timeout" from="ExplodeTimer" to="." method="_on_explode_timer_timeout"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6lv1dsik8g1w"]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_8g30f"]
+[ext_resource type="PackedScene" uid="uid://cac8qttppow2y" path="res://scenes/gun/pistol.tscn" id="2_rwuel"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r1erj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eb3y8"]
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_8g30f")
+SPEED = 50.0
+
+[node name="MeshInstance3d" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_r1erj")
+
+[node name="CollisionShape3d" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_eb3y8")
+
+[node name="Neck" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.966629, 0)
+
+[node name="Camera" type="Camera3D" parent="Neck"]
+unique_name_in_owner = true
+
+[node name="GunSocket" type="Node3D" parent="Neck/Camera"]
+unique_name_in_owner = true
+transform = Transform3D(0.968113, 0, 0.250515, 0, 1, 0, -0.250515, 0, 0.968113, 0.222689, -0.562942, -1.26912)
+
+[node name="Pistol" parent="Neck/Camera/GunSocket" instance=ExtResource("2_rwuel")]

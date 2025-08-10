@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxq31ute26wao"]
+
+[ext_resource type="PackedScene" uid="uid://y7aqvbew2pe1" path="res://assets/palm.glb" id="1_haxuk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cnidg"]
+radius = 1.51558
+height = 6.49314
+
+[node name="Cactus" type="RigidBody3D"]
+
+[node name="CollisionShape3d" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.12509, 0)
+shape = SubResource("CapsuleShape3D_cnidg")
+
+[node name="NavigationObstacle3d" type="NavigationObstacle3D" parent="CollisionShape3d"]
+
+[node name="palm" parent="." instance=ExtResource("1_haxuk")]
